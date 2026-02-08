@@ -1,0 +1,256 @@
+/* ===============================
+   RESET & GLOBAL
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===============================
+   THEME VARIABLES
+================================ */
+:root {
+  --bg-color: #f5f5f7;
+  --card-bg: #ffffff;
+  --text-color: #1d1d1f;
+  --sub-text: #6e6e73;
+  --accent: #0071e3;
+  --border-color: #e5e5ea;
+  --output-bg: #f9f9fb;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f0f12;
+  --card-bg: #1c1c1e;
+  --text-color: #f5f5f7;
+  --sub-text: #a1a1a6;
+  --accent: #0a84ff;
+  --border-color: #2c2c2e;
+  --output-bg: #161618;
+}
+
+/* ===============================
+   CENTER LAYOUT
+================================ */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===============================
+   MAIN CARD
+================================ */
+.app-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--card-bg);
+  border-radius: 22px;
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.theme-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.theme-toggle button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.app-title {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.app-subtitle {
+  text-align: center;
+  color: var(--sub-text);
+  font-size: 0.95rem;
+  margin-bottom: 26px;
+}
+
+/* ===============================
+   INPUTS
+================================ */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+textarea,
+input[type="text"],
+input[type="file"] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s ease, background 0.3s ease;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+  border-color: var(--accent);
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.button-group {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+button {
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ===============================
+   OUTPUT BOX
+================================ */
+.output-box {
+  margin-top: 26px;
+  padding: 20px;
+  background: var(--output-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .app-card {
+    padding: 24px;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  .app-title {
+    font-size: 1.4rem;
+  }
+}
+/* ===============================
+   ANALYSIS FORMATTING
+================================ */
+
+.analysis-title {
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.analysis-heading {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.analysis-text {
+  color: var(--sub-text);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* Bullet list styling */
+.analysis-list {
+  padding-left: 22px;
+  margin-bottom: 12px;
+}
+
+.analysis-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+/* Prevent overflow */
+.output-box {
+  max-width: 100%;
+  overflow-x: auto;
+  word-wrap: break-word;
+  white-space: normal;
+}
